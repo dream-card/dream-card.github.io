@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10년 뒤 내 명함 만들기</title>
+<style>
+  :root { --navy:#1B2A3A; --orange:#F28C28; --bg:#F4F5F7; --line:#D9DDE3; --ink:#1B2A3A; --muted:#6B7480; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  header { background:var(--navy); color:#fff; padding:14px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; }
+  header .sub { color:var(--orange); font-size:14px; }
+  header .sp { flex:1; }
+  button { font-family:inherit; font-size:14px; border:0; border-radius:6px; padding:9px 14px; cursor:pointer; }
+  .b-main { background:var(--orange); color:#fff; font-weight:bold; }
+  .b-line { background:#fff; color:var(--navy); border:1px solid var(--line); }
+  header .b-line { background:transparent; color:#fff; border-color:#5A6878; }
+  main { display:grid; grid-template-columns:minmax(300px,420px) 1fr; gap:20px; padding:20px; max-width:1300px; margin:0 auto; }
+  @media (max-width:860px) { main { grid-template-columns:1fr; padding:12px; } }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .panel h2 { font-size:15px; margin:0 0 10px; color:var(--navy); }
+  .step { display:inline-block; background:var(--navy); color:#fff; border-radius:50%; width:22px; height:22px;
+          text-align:center; line-height:22px; font-size:12px; margin-right:6px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input[type=text], select, textarea { width:100%; font-family:inherit; font-size:15px; padding:8px 10px;
+          border:1px solid var(--line); border-radius:6px; background:#fff; color:var(--ink); }
+  textarea { resize:vertical; min-height:56px; }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .chip { background:#FFF4E8; color:#9A5410; border:1px solid #F5C99A; border-radius:14px; padding:4px 10px; font-size:13px; cursor:pointer; }
+  .icons { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; }
+  .icons button { font-size:22px; padding:6px 0; background:#fff; border:1px solid var(--line); }
+  .icons button.on { border:2px solid var(--orange); background:#FFF4E8; }
+  .themes { display:flex; gap:8px; flex-wrap:wrap; }
+  .themes button { width:44px; height:30px; border:2px solid transparent; }
+  .themes button.on { border-color:var(--ink); }
+  .preview { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .tabs { display:flex; gap:6px; }
+  .tabs button.on { background:var(--navy); color:#fff; }
+  canvas { width:100%; max-width:700px; height:auto; border-radius:14px; box-shadow:0 6px 24px rgba(0,0,0,.15); background:#fff; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+  .tip { background:#fff; border:1px dashed var(--orange); border-radius:8px; padding:10px 14px; font-size:14px; max-width:700px; width:100%; }
+  .tip b { color:#C0620E; }
+  #show { position:fixed; inset:0; background:var(--navy); display:none; align-items:center; justify-content:center;
+          flex-direction:column; gap:16px; z-index:10; }
+  #show canvas { width:min(92vw, 160vh); max-width:none; }
+  #show .hint { color:#B8C2CE; font-size:15px; }
+  @media print {
+    header, .panel, .actions, .tabs, .tip, #show { display:none !important; }
+    main { display:block; padding:0; }
+    #printArea { display:block !important; }
+    #printArea img { width:90mm; height:50mm; border:1px solid #ccc; margin:4mm; }
+  }
+  #printArea { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>10년 뒤 내 명함 만들기</h1>
+  <span class="sub">좋아하는 것이 내 미래가 된다</span>
+  <span class="sp"></span>
+  <button class="b-line" id="btnExample">예시 채우기</button>
+  <button class="b-line" id="btnReset">처음부터</button>
+</header>
+
+<main>
+  <section class="panel">
+    <h2><span class="step">1</span>나의 적성 코드 (1일차 적성 카드)</h2>
+    <div class="row">
+      <select id="code1"></select>
+      <select id="code2"></select>
+    </div>
+    <div class="hint">코드를 고르면 어울리는 현장 직업이 아래에 나와요. 눌러서 넣어 보세요.</div>
+    <div class="chips" id="jobChips"></div>
+
+    <h2 style="margin-top:18px"><span class="step">2</span>10년 뒤의 나</h2>
+    <label>이름</label>
+    <input type="text" id="name" maxlength="12" placeholder="홍길동">
+    <label>회사(또는 가게) 이름 — 지어내도 좋아요</label>
+    <input type="text" id="company" maxlength="20" placeholder="예) 한빛스마트공장">
+    <div class="row">
+      <div><label>직함</label><input type="text" id="title" maxlength="14" placeholder="예) 설비보전 팀장"></div>
+      <div><label>몇 년 뒤</label><select id="years"></select></div>
+    </div>
+    <label>하는 일 한 줄</label>
+    <input type="text" id="job" maxlength="34" placeholder="예) 공장 로봇이 멈추지 않게 지키고 고칩니다">
+
+    <h2 style="margin-top:18px"><span class="step">3</span>명함 뒷면</h2>
+    <label>나의 좌우명</label>
+    <input type="text" id="motto" maxlength="30" placeholder="예) 오늘 한 걸음이 10년을 만든다">
+    <label>내가 좋아하는 것 3가지</label>
+    <div class="row">
+      <input type="text" id="like1" maxlength="8" placeholder="게임">
+      <input type="text" id="like2" maxlength="8" placeholder="조립">
+      <input type="text" id="like3" maxlength="8" placeholder="요리">
+    </div>
+    <label>현장이 좋아할 내 장점 (포스트잇)</label>
+    <input type="text" id="strength" maxlength="24" placeholder="예) 끝까지 해내는 끈기">
+    <label>그 꿈을 위해 고1인 지금 할 일 하나</label>
+    <input type="text" id="todo" maxlength="28" placeholder="예) 전기기능사 필기 공부 시작">
+
+    <h2 style="margin-top:18px"><span class="step">4</span>꾸미기</h2>
+    <label>로고 그림</label>
+    <div class="icons" id="icons"></div>
+    <label>색</label>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <section class="preview">
+    <div class="tabs">
+      <button class="b-line on" data-side="front">앞면</button>
+      <button class="b-line" data-side="back">뒷면</button>
+    </div>
+    <canvas id="card" width="1050" height="600"></canvas>
+    <div class="actions">
+      <button class="b-main" id="btnSave">그림으로 저장 (앞·뒤)</button>
+      <button class="b-line" id="btnPrint">인쇄</button>
+      <button class="b-line" id="btnShow">발표 모드</button>
+    </div>
+    <div class="tip">
+      <b>강사 질문</b> — "이 일을 하려면 <b>고1인 지금</b> 무엇을 하면 될까?"<br>
+      뒷면의 '지금 할 일'을 꼭 채우고, 저장한 명함은 책상 앞에 붙여 두세요.
+    </div>
+  </section>
+</main>
+
+<div id="show">
+  <canvas id="showCard" width="1050" height="600"></canvas>
+  <div class="hint">화면을 누르면 앞·뒤가 바뀌어요 · Esc 키로 닫기</div>
+</div>
+<div id="printArea"><img id="pFront" alt="명함 앞면"><img id="pBack" alt="명함 뒷면"></div>
+
+<script>
+const CODES = [
+  ['R','R 현실형 — 손으로 만들고 고치기'], ['I','I 탐구형 — 왜 그럴까 파고들기'],
+  ['A','A 예술형 — 상상하고 꾸미기'], ['S','S 사회형 — 사람 돕고 가르치기'],
+  ['E','E 진취형 — 이끌고 설득하기'], ['C','C 관습형 — 꼼꼼하게 정리하기']
+];
+const JOBS = {
+  R:['설비보전 기술자','용접 기술자','전기 시공 기술자','CNC 가공 기술자','로봇 정비사','배관·보온 기술자'],
+  I:['품질관리 엔지니어','자동화·로봇 엔지니어','연구원','데이터 분석가','에너지 설비 엔지니어'],
+  A:['제품 디자이너','CAD 설계사','3D 모델러','홍보·영상 제작자','공간·인테리어 디자이너'],
+  S:['안전관리자','기술 강사','현장 교육 담당','간호·돌봄 전문가','고객 지원 엔지니어'],
+  E:['현장 반장·관리자','기술영업','생산관리자','창업 대표','프로젝트 매니저'],
+  C:['생산관리','품질 기록·검사원','구매·자재 담당','회계·사무 관리','설계 도면 관리자']
+};
+const ICONS = ['⚙️','🔧','⚡','🤖','🚢','🏭','🔥','📐','💡','🧪','🎨','🍳','🚗','✈️','🏗️','🌱'];
+const THEMES = [
+  {bg:'#1B2A3A', fg:'#FFFFFF', ac:'#F28C28', sub:'#B8C2CE'},
+  {bg:'#FFFFFF', fg:'#1B2A3A', ac:'#F28C28', sub:'#6B7480'},
+  {bg:'#0F4C5C', fg:'#FFFFFF', ac:'#F9C74F', sub:'#B9D6DC'},
+  {bg:'#F7F1E8', fg:'#3B2F2F', ac:'#C0392B', sub:'#7D6E63'},
+  {bg:'#2D2A5A', fg:'#FFFFFF', ac:'#7FD1AE', sub:'#C5C2E8'},
+  {bg:'#E9F3EC', fg:'#1E3D2F', ac:'#2E8B57', sub:'#5C7466'}
+];
+const EXAMPLE = { code1:'R', code2:'C', name:'김미래', company:'한빛스마트공장', title:'설비보전 팀장', years:'10',
+  job:'공장 로봇이 멈추지 않게 지키고 고칩니다', motto:'오늘 한 걸음이 10년을 만든다',
+  like1:'게임', like2:'조립', like3:'정리정돈', strength:'끝까지 해내는 끈기', todo:'전기기능사 필기 공부 시작',
+  icon:'🤖', theme:0 };
+const FIELDS = ['code1','code2','name','company','title','years','job','motto','like1','like2','like3','strength','todo'];
+const KEY = 'myCard10y';
+const $ = id => document.getElementById(id);
+let state = { icon:'⚙️', theme:0, side:'front' };
+
+// 선택지 채우기
+for (const id of ['code1','code2']) {
+  const s = $(id); s.innerHTML = '<option value="">' + (id==='code1' ? '첫째 코드' : '둘째 코드') + '</option>' +
+    CODES.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('');
+}
+$('years').innerHTML = [5,10,15,20].map(y => `<option value="${y}" ${y===10?'selected':''}>${y}년 뒤 (${new Date().getFullYear()+y}년)</option>`).join('');
+$('icons').innerHTML = ICONS.map(i => `<button type="button" data-icon="${i}">${i}</button>`).join('');
+$('themes').innerHTML = THEMES.map((t,i) => `<button type="button" data-theme="${i}" style="background:${t.bg};box-shadow:inset 0 -8px 0 ${t.ac}" title="색 ${i+1}"></button>`).join('');
+
+function val(id){ return $(id).value.trim(); }
+function data(){ const d = {}; FIELDS.forEach(f => d[f] = val(f)); d.icon = state.icon; d.theme = state.theme; return d; }
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(data())); } catch(e){} }
+function load(d){
+  FIELDS.forEach(f => { if (d[f] !== undefined) $(f).value = d[f]; });
+  if (d.icon) state.icon = d.icon;
+  if (d.theme !== undefined) state.theme = +d.theme;
+}
+
+function chips(){
+  const set = [];
+  for (const c of [val('code1'), val('code2')]) if (c) JOBS[c].forEach(j => { if (!set.includes(j)) set.push(j); });
+  $('jobChips').innerHTML = set.length ? set.map(j => `<span class="chip">${j}</span>`).join('')
+    : '<span class="hint">먼저 적성 코드를 골라 보세요.</span>';
+}
+
+function marks(){
+  document.querySelectorAll('#icons button').forEach(b => b.classList.toggle('on', b.dataset.icon === state.icon));
+  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', +b.dataset.theme === state.theme));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.side === state.side));
+}
+
+// ── 그리기 ──
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function fit(ctx, text, max, size, weight){
+  let s = size; ctx.font = `${weight} ${s}px ${FONT}`;
+  while (ctx.measureText(text).width > max && s > 12) { s -= 2; ctx.font = `${weight} ${s}px ${FONT}`; }
+  return s;
+}
+function wrap(ctx, text, x, y, max, lh, maxLines){
+  const lines = []; let cur = '';
+  for (const ch of text) {
+    if (ctx.measureText(cur + ch).width > max && cur) { lines.push(cur); cur = ch.trim() ? ch : ''; }
+    else cur += ch;
+  }
+  if (cur) lines.push(cur);
+  lines.slice(0, maxLines).forEach((l, i) => ctx.fillText(l, x, y + i*lh));
+  return Math.min(lines.length, maxLines);
+}
+
+function drawFront(ctx, d){
+  const t = THEMES[d.theme], W = 1050, H = 600;
+  ctx.clearRect(0,0,W,H);
+  rr(ctx,0,0,W,H,36); ctx.fillStyle = t.bg; ctx.fill();
+  if (t.bg === '#FFFFFF') { ctx.strokeStyle = '#D9DDE3'; ctx.lineWidth = 3; ctx.stroke(); }
+  ctx.save(); rr(ctx,0,0,W,H,36); ctx.clip();
+  ctx.strokeStyle = t.ac; ctx.globalAlpha = .35; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(W-40, H+20, 300, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(W-40, H+20, 250, 0, Math.PI*2); ctx.stroke(); ctx.globalAlpha = 1; ctx.restore();
+
+  // 로고
+  ctx.fillStyle = t.ac; ctx.beginPath(); ctx.arc(140, 150, 76, 0, Math.PI*2); ctx.fill();
+  ctx.font = `86px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(d.icon, 140, 156);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+  // 회사
+  ctx.fillStyle = t.ac; fit(ctx, d.company || '회사(가게) 이름', 760, 40, 'bold');
+  ctx.fillText(d.company || '회사(가게) 이름', 250, 140);
+  ctx.fillStyle = t.sub; ctx.font = `24px ${FONT}`;
+  const yr = new Date().getFullYear() + (+d.years || 10);
+  ctx.fillText(`${yr}년의 나 · ${d.years || 10}년 뒤`, 250, 182);
+
+  // 이름·직함
+  ctx.fillStyle = t.fg; const ns = fit(ctx, d.name || '이 름', 560, 96, 'bold');
+  const name = (d.name || '이 름'); ctx.fillText(name, 80, 360);
+  const nw = ctx.measureText(name).width;
+  ctx.fillStyle = t.ac; fit(ctx, d.title || '직함', W - 80 - (80 + nw + 30), 38, 'bold');
+  ctx.fillText(d.title || '직함', 80 + nw + 30, 360);
+
+  // 하는 일
+  ctx.fillStyle = t.fg; ctx.font = `30px ${FONT}`;
+  wrap(ctx, d.job || '하는 일 한 줄을 적어 보세요', 80, 430, 880, 40, 2);
+
+  // 아래줄: 적성 코드
+  const code = [d.code1, d.code2].filter(Boolean).join(' + ');
+  ctx.fillStyle = t.sub; ctx.font = `24px ${FONT}`;
+  ctx.fillText(code ? `나의 적성 코드  ${code}` : '나의 적성 코드  ___ + ___', 80, 540);
+}
+
+function drawBack(ctx, d){
+  const t = THEMES[d.theme], W = 1050, H = 600;
+  ctx.clearRect(0,0,W,H);
+  rr(ctx,0,0,W,H,36); ctx.fillStyle = t.bg; ctx.fill();
+  if (t.bg === '#FFFFFF') { ctx.strokeStyle = '#D9DDE3'; ctx.lineWidth = 3; ctx.stroke(); }
+  ctx.textAlign = 'center';
+  ctx.fillStyle = t.sub; ctx.font = `24px ${FONT}`; ctx.fillText('나의 좌우명', W/2, 92);
+  ctx.fillStyle = t.fg; fit(ctx, `“${d.motto || '좌우명을 적어 보세요'}”`, 900, 50, 'bold');
+  ctx.fillText(`“${d.motto || '좌우명을 적어 보세요'}”`, W/2, 160);
+  ctx.fillStyle = t.ac; ctx.fillRect(W/2 - 40, 192, 80, 5);
+
+  const likes = [d.like1, d.like2, d.like3].filter(Boolean);
+  const rows = [
+    ['좋아하는 것', likes.length ? likes.join(' · ') : '___ · ___ · ___'],
+    ['내 장점', d.strength || '현장이 좋아할 내 장점'],
+    ['고1인 지금 할 일', d.todo || '꿈을 위해 지금 할 일 하나']
+  ];
+  ctx.textAlign = 'left';
+  rows.forEach((r, i) => {
+    const y = 290 + i*92;
+    ctx.fillStyle = t.ac; ctx.font = `bold 26px ${FONT}`; ctx.fillText(r[0], 110, y);
+    ctx.fillStyle = t.fg; fit(ctx, r[1], 600, 32, i===2 ? 'bold' : 'normal'); ctx.fillText(r[1], 340, y);
+  });
+  ctx.textAlign = 'center'; ctx.fillStyle = t.sub; ctx.font = `22px ${FONT}`;
+  ctx.fillText('좋아하는 것이 내 미래가 된다', W/2, 560);
+  ctx.textAlign = 'left';
+}
+
+function draw(){
+  const d = data();
+  const ctx = $('card').getContext('2d');
+  (state.side === 'front' ? drawFront : drawBack)(ctx, d);
+  if ($('show').style.display === 'flex') (state.showSide === 'back' ? drawBack : drawFront)($('showCard').getContext('2d'), d);
+}
+function refresh(){ chips(); marks(); draw(); save(); }
+
+function sideImage(fn){
+  const c = document.createElement('canvas'); c.width = 1050; c.height = 600;
+  fn(c.getContext('2d'), data()); return c;
+}
+
+// ── 이벤트 ──
+FIELDS.forEach(f => $(f).addEventListener('input', refresh));
+$('jobChips').addEventListener('click', e => {
+  if (!e.target.classList.contains('chip')) return;
+  const j = e.target.textContent;
+  $('title').value = j.length <= 14 ? j : j.slice(0,14);
+  refresh();
+});
+$('icons').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.icon = b.dataset.icon; refresh(); } });
+$('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.theme = +b.dataset.theme; refresh(); } });
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { state.side = b.dataset.side; refresh(); }));
+$('card').addEventListener('click', () => { state.side = state.side === 'front' ? 'back' : 'front'; refresh(); });
+
+$('btnExample').addEventListener('click', () => { load(EXAMPLE); refresh(); });
+$('btnReset').addEventListener('click', () => {
+  if (!confirm('적은 내용을 모두 지우고 처음부터 할까요?')) return;
+  FIELDS.forEach(f => $(f).value = ''); $('years').value = '10'; state.icon = '⚙️'; state.theme = 0; refresh();
+});
+$('btnSave').addEventListener('click', () => {
+  const f = sideImage(drawFront), b = sideImage(drawBack);
+  const c = document.createElement('canvas'); c.width = 1050; c.height = 1240;
+  const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0,0,1050,1240);
+  x.drawImage(f, 0, 0); x.drawImage(b, 0, 640);
+  const a = document.createElement('a');
+  a.download = `10년뒤_내명함_${val('name') || '이름'}.png`;
+  a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+});
+$('btnPrint').addEventListener('click', () => {
+  $('pFront').src = sideImage(drawFront).toDataURL('image/png');
+  $('pBack').src = sideImage(drawBack).toDataURL('image/png');
+  setTimeout(() => window.print(), 200);
+});
+$('btnShow').addEventListener('click', () => {
+  state.showSide = 'front'; $('show').style.display = 'flex'; draw();
+  if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+});
+$('show').addEventListener('click', () => { state.showSide = state.showSide === 'back' ? 'front' : 'back'; draw(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('show').style.display === 'flex') {
+    $('show').style.display = 'none';
+    if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  }
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('show').style.display = 'none'; });
+
+// 시작
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) load(s); } catch(e){}
+refresh();
+</script>
+</body>
+</html>
