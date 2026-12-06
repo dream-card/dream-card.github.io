@@ -123,7 +123,7 @@
     </div>
     <div class="tip">
       <b>강사 질문</b> — "이 일을 하려면 <b>고1인 지금</b> 무엇을 하면 될까?"<br>
-      뒷면의 '지금 할 일'을 꼭 채우고, 저장한 명함은 책상 앞에 붙여 두세요.
+      뒷면의 현지금 할 일현을 꼭 채우고, 저장한 명함은 책상 앞에 붙여 두세요.
     </div>
   </section>
 </main>
@@ -136,44 +136,44 @@
 
 <script>
 const CODES = [
-  ['R','R 현실형 — 손으로 만들고 고치기'], ['I','I 탐구형 — 왜 그럴까 파고들기'],
-  ['A','A 예술형 — 상상하고 꾸미기'], ['S','S 사회형 — 사람 돕고 가르치기'],
-  ['E','E 진취형 — 이끌고 설득하기'], ['C','C 관습형 — 꼼꼼하게 정리하기']
+  [현R현,현R 현실형 — 손으로 만들고 고치기현], [현I현,현I 탐구형 — 왜 그럴까 파고들기현],
+  [현A현,현A 예술형 — 상상하고 꾸미기현], [현S현,현S 사회형 — 사람 돕고 가르치기현],
+  [현E현,현E 진취형 — 이끌고 설득하기현], [현C현,현C 관습형 — 꼼꼼하게 정리하기현]
 ];
 const JOBS = {
-  R:['설비보전 기술자','용접 기술자','전기 시공 기술자','CNC 가공 기술자','로봇 정비사','배관·보온 기술자'],
-  I:['품질관리 엔지니어','자동화·로봇 엔지니어','연구원','데이터 분석가','에너지 설비 엔지니어'],
-  A:['제품 디자이너','CAD 설계사','3D 모델러','홍보·영상 제작자','공간·인테리어 디자이너'],
-  S:['안전관리자','기술 강사','현장 교육 담당','간호·돌봄 전문가','고객 지원 엔지니어'],
-  E:['현장 반장·관리자','기술영업','생산관리자','창업 대표','프로젝트 매니저'],
-  C:['생산관리','품질 기록·검사원','구매·자재 담당','회계·사무 관리','설계 도면 관리자']
+  R:[현설비보전 기술자현,현용접 기술자현,현전기 시공 기술자현,현CNC 가공 기술자현,현로봇 정비사현,현배관·보온 기술자현],
+  I:[현품질관리 엔지니어현,현자동화·로봇 엔지니어현,현연구원현,현데이터 분석가현,현에너지 설비 엔지니어현],
+  A:[현제품 디자이너현,현CAD 설계사현,현3D 모델러현,현홍보·영상 제작자현,현공간·인테리어 디자이너현],
+  S:[현안전관리자현,현기술 강사현,현현장 교육 담당현,현간호·돌봄 전문가현,현고객 지원 엔지니어현],
+  E:[현현장 반장·관리자현,현기술영업현,현생산관리자현,현창업 대표현,현프로젝트 매니저현],
+  C:[현생산관리현,현품질 기록·검사원현,현구매·자재 담당현,현회계·사무 관리현,현설계 도면 관리자현]
 };
-const ICONS = ['⚙️','🔧','⚡','🤖','🚢','🏭','🔥','📐','💡','🧪','🎨','🍳','🚗','✈️','🏗️','🌱'];
+const ICONS = [현⚙️현,현🔧현,현⚡현,현🤖현,현🚢현,현🏭현,현🔥현,현📐현,현💡현,현🧪현,현🎨현,현🍳현,현🚗현,현✈️현,현🏗️현,현🌱현];
 const THEMES = [
-  {bg:'#1B2A3A', fg:'#FFFFFF', ac:'#F28C28', sub:'#B8C2CE'},
-  {bg:'#FFFFFF', fg:'#1B2A3A', ac:'#F28C28', sub:'#6B7480'},
-  {bg:'#0F4C5C', fg:'#FFFFFF', ac:'#F9C74F', sub:'#B9D6DC'},
-  {bg:'#F7F1E8', fg:'#3B2F2F', ac:'#C0392B', sub:'#7D6E63'},
-  {bg:'#2D2A5A', fg:'#FFFFFF', ac:'#7FD1AE', sub:'#C5C2E8'},
-  {bg:'#E9F3EC', fg:'#1E3D2F', ac:'#2E8B57', sub:'#5C7466'}
+  {bg:현#1B2A3A현, fg:현#FFFFFF현, ac:현#F28C28현, sub:현#B8C2CE현},
+  {bg:현#FFFFFF현, fg:현#1B2A3A현, ac:현#F28C28현, sub:현#6B7480현},
+  {bg:현#0F4C5C현, fg:현#FFFFFF현, ac:현#F9C74F현, sub:현#B9D6DC현},
+  {bg:현#F7F1E8현, fg:현#3B2F2F현, ac:현#C0392B현, sub:현#7D6E63현},
+  {bg:현#2D2A5A현, fg:현#FFFFFF현, ac:현#7FD1AE현, sub:현#C5C2E8현},
+  {bg:현#E9F3EC현, fg:현#1E3D2F현, ac:현#2E8B57현, sub:현#5C7466현}
 ];
-const EXAMPLE = { code1:'R', code2:'C', name:'김미래', company:'한빛스마트공장', title:'설비보전 팀장', years:'10',
-  job:'공장 로봇이 멈추지 않게 지키고 고칩니다', motto:'오늘 한 걸음이 10년을 만든다',
-  like1:'게임', like2:'조립', like3:'정리정돈', strength:'끝까지 해내는 끈기', todo:'전기기능사 필기 공부 시작',
-  icon:'🤖', theme:0 };
-const FIELDS = ['code1','code2','name','company','title','years','job','motto','like1','like2','like3','strength','todo'];
-const KEY = 'myCard10y';
+const EXAMPLE = { code1:현R현, code2:현C현, name:현김미래현, company:현한빛스마트공장현, title:현설비보전 팀장현, years:현10현,
+  job:현공장 로봇이 멈추지 않게 지키고 고칩니다현, motto:현오늘 한 걸음이 10년을 만든다현,
+  like1:현게임현, like2:현조립현, like3:현정리정돈현, strength:현끝까지 해내는 끈기현, todo:현전기기능사 필기 공부 시작현,
+  icon:현🤖현, theme:0 };
+const FIELDS = [현code1현,현code2현,현name현,현company현,현title현,현years현,현job현,현motto현,현like1현,현like2현,현like3현,현strength현,현todo현];
+const KEY = 현myCard10y현;
 const $ = id => document.getElementById(id);
-let state = { icon:'⚙️', theme:0, side:'front' };
+let state = { icon:현⚙️현, theme:0, side:현front현 };
 
 // 선택지 채우기
-for (const id of ['code1','code2']) {
-  const s = $(id); s.innerHTML = '<option value="">' + (id==='code1' ? '첫째 코드' : '둘째 코드') + '</option>' +
-    CODES.map(c => `<option value="${c[0]}">${c[1]}</option>`).join('');
+for (const id of [현code1현,현code2현]) {
+  const s = $(id); s.innerHTML = 현<option value="">현 + (id===현code1현 ? 현첫째 코드현 : 현둘째 코드현) + 현</option>현 +
+    CODES.map(c => `<option value="${c[0]}">${c[1]}</option>`).join(현현);
 }
-$('years').innerHTML = [5,10,15,20].map(y => `<option value="${y}" ${y===10?'selected':''}>${y}년 뒤 (${new Date().getFullYear()+y}년)</option>`).join('');
-$('icons').innerHTML = ICONS.map(i => `<button type="button" data-icon="${i}">${i}</button>`).join('');
-$('themes').innerHTML = THEMES.map((t,i) => `<button type="button" data-theme="${i}" style="background:${t.bg};box-shadow:inset 0 -8px 0 ${t.ac}" title="색 ${i+1}"></button>`).join('');
+$(현years현).innerHTML = [5,10,15,20].map(y => `<option value="${y}" ${y===10?현selected현:현현}>${y}년 뒤 (${new Date().getFullYear()+y}년)</option>`).join(현현);
+$(현icons현).innerHTML = ICONS.map(i => `<button type="button" data-icon="${i}">${i}</button>`).join(현현);
+$(현themes현).innerHTML = THEMES.map((t,i) => `<button type="button" data-theme="${i}" style="background:${t.bg};box-shadow:inset 0 -8px 0 ${t.ac}" title="색 ${i+1}"></button>`).join(현현);
 
 function val(id){ return $(id).value.trim(); }
 function data(){ const d = {}; FIELDS.forEach(f => d[f] = val(f)); d.icon = state.icon; d.theme = state.theme; return d; }
@@ -187,19 +187,19 @@ function load(d){
 
 function chips(){
   const set = [];
-  for (const c of [val('code1'), val('code2')]) if (c) JOBS[c].forEach(j => { if (!set.includes(j)) set.push(j); });
-  $('jobChips').innerHTML = set.length ? set.map(j => `<span class="chip">${j}</span>`).join('')
-    : '<span class="hint">먼저 적성 코드를 골라 보세요.</span>';
+  for (const c of [val(현code1현), val(현code2현)]) if (c) JOBS[c].forEach(j => { if (!set.includes(j)) set.push(j); });
+  $(현jobChips현).innerHTML = set.length ? set.map(j => `<span class="chip">${j}</span>`).join(현현)
+    : 현<span class="hint">먼저 적성 코드를 골라 보세요.</span>현;
 }
 
 function marks(){
-  document.querySelectorAll('#icons button').forEach(b => b.classList.toggle('on', b.dataset.icon === state.icon));
-  document.querySelectorAll('#themes button').forEach(b => b.classList.toggle('on', +b.dataset.theme === state.theme));
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.side === state.side));
+  document.querySelectorAll(현#icons button현).forEach(b => b.classList.toggle(현on현, b.dataset.icon === state.icon));
+  document.querySelectorAll(현#themes button현).forEach(b => b.classList.toggle(현on현, +b.dataset.theme === state.theme));
+  document.querySelectorAll(현.tabs button현).forEach(b => b.classList.toggle(현on현, b.dataset.side === state.side));
 }
 
 // ── 그리기 ──
-const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const FONT = 현"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif현;
 function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 function fit(ctx, text, max, size, weight){
@@ -208,9 +208,9 @@ function fit(ctx, text, max, size, weight){
   return s;
 }
 function wrap(ctx, text, x, y, max, lh, maxLines){
-  const lines = []; let cur = '';
+  const lines = []; let cur = 현현;
   for (const ch of text) {
-    if (ctx.measureText(cur + ch).width > max && cur) { lines.push(cur); cur = ch.trim() ? ch : ''; }
+    if (ctx.measureText(cur + ch).width > max && cur) { lines.push(cur); cur = ch.trim() ? ch : 현현; }
     else cur += ch;
   }
   if (cur) lines.push(cur);
@@ -222,7 +222,7 @@ function drawFront(ctx, d){
   const t = THEMES[d.theme], W = 1050, H = 600;
   ctx.clearRect(0,0,W,H);
   rr(ctx,0,0,W,H,36); ctx.fillStyle = t.bg; ctx.fill();
-  if (t.bg === '#FFFFFF') { ctx.strokeStyle = '#D9DDE3'; ctx.lineWidth = 3; ctx.stroke(); }
+  if (t.bg === 현#FFFFFF현) { ctx.strokeStyle = 현#D9DDE3현; ctx.lineWidth = 3; ctx.stroke(); }
   ctx.save(); rr(ctx,0,0,W,H,36); ctx.clip();
   ctx.strokeStyle = t.ac; ctx.globalAlpha = .35; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.arc(W-40, H+20, 300, 0, Math.PI*2); ctx.stroke();
@@ -231,121 +231,121 @@ function drawFront(ctx, d){
   // 로고
   ctx.fillStyle = t.ac; ctx.beginPath(); ctx.arc(140, 150, 76, 0, Math.PI*2); ctx.fill();
   ctx.font = `86px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(d.icon, 140, 156);
-  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 현center현; ctx.textBaseline = 현middle현; ctx.fillText(d.icon, 140, 156);
+  ctx.textAlign = 현left현; ctx.textBaseline = 현alphabetic현;
 
   // 회사
-  ctx.fillStyle = t.ac; fit(ctx, d.company || '회사(가게) 이름', 760, 40, 'bold');
-  ctx.fillText(d.company || '회사(가게) 이름', 250, 140);
+  ctx.fillStyle = t.ac; fit(ctx, d.company || 현회사(가게) 이름현, 760, 40, 현bold현);
+  ctx.fillText(d.company || 현회사(가게) 이름현, 250, 140);
   ctx.fillStyle = t.sub; ctx.font = `24px ${FONT}`;
   const yr = new Date().getFullYear() + (+d.years || 10);
   ctx.fillText(`${yr}년의 나 · ${d.years || 10}년 뒤`, 250, 182);
 
   // 이름·직함
-  ctx.fillStyle = t.fg; const ns = fit(ctx, d.name || '이 름', 560, 96, 'bold');
-  const name = (d.name || '이 름'); ctx.fillText(name, 80, 360);
+  ctx.fillStyle = t.fg; const ns = fit(ctx, d.name || 현이 름현, 560, 96, 현bold현);
+  const name = (d.name || 현이 름현); ctx.fillText(name, 80, 360);
   const nw = ctx.measureText(name).width;
-  ctx.fillStyle = t.ac; fit(ctx, d.title || '직함', W - 80 - (80 + nw + 30), 38, 'bold');
-  ctx.fillText(d.title || '직함', 80 + nw + 30, 360);
+  ctx.fillStyle = t.ac; fit(ctx, d.title || 현직함현, W - 80 - (80 + nw + 30), 38, 현bold현);
+  ctx.fillText(d.title || 현직함현, 80 + nw + 30, 360);
 
   // 하는 일
   ctx.fillStyle = t.fg; ctx.font = `30px ${FONT}`;
-  wrap(ctx, d.job || '하는 일 한 줄을 적어 보세요', 80, 430, 880, 40, 2);
+  wrap(ctx, d.job || 현하는 일 한 줄을 적어 보세요현, 80, 430, 880, 40, 2);
 
   // 아래줄: 적성 코드
-  const code = [d.code1, d.code2].filter(Boolean).join(' + ');
+  const code = [d.code1, d.code2].filter(Boolean).join(현 + 현);
   ctx.fillStyle = t.sub; ctx.font = `24px ${FONT}`;
-  ctx.fillText(code ? `나의 적성 코드  ${code}` : '나의 적성 코드  ___ + ___', 80, 540);
+  ctx.fillText(code ? `나의 적성 코드  ${code}` : 현나의 적성 코드  ___ + ___현, 80, 540);
 }
 
 function drawBack(ctx, d){
   const t = THEMES[d.theme], W = 1050, H = 600;
   ctx.clearRect(0,0,W,H);
   rr(ctx,0,0,W,H,36); ctx.fillStyle = t.bg; ctx.fill();
-  if (t.bg === '#FFFFFF') { ctx.strokeStyle = '#D9DDE3'; ctx.lineWidth = 3; ctx.stroke(); }
-  ctx.textAlign = 'center';
-  ctx.fillStyle = t.sub; ctx.font = `24px ${FONT}`; ctx.fillText('나의 좌우명', W/2, 92);
-  ctx.fillStyle = t.fg; fit(ctx, `“${d.motto || '좌우명을 적어 보세요'}”`, 900, 50, 'bold');
-  ctx.fillText(`“${d.motto || '좌우명을 적어 보세요'}”`, W/2, 160);
+  if (t.bg === 현#FFFFFF현) { ctx.strokeStyle = 현#D9DDE3현; ctx.lineWidth = 3; ctx.stroke(); }
+  ctx.textAlign = 현center현;
+  ctx.fillStyle = t.sub; ctx.font = `24px ${FONT}`; ctx.fillText(현나의 좌우명현, W/2, 92);
+  ctx.fillStyle = t.fg; fit(ctx, `“${d.motto || 현좌우명을 적어 보세요현}”`, 900, 50, 현bold현);
+  ctx.fillText(`“${d.motto || 현좌우명을 적어 보세요현}”`, W/2, 160);
   ctx.fillStyle = t.ac; ctx.fillRect(W/2 - 40, 192, 80, 5);
 
   const likes = [d.like1, d.like2, d.like3].filter(Boolean);
   const rows = [
-    ['좋아하는 것', likes.length ? likes.join(' · ') : '___ · ___ · ___'],
-    ['내 장점', d.strength || '현장이 좋아할 내 장점'],
-    ['고1인 지금 할 일', d.todo || '꿈을 위해 지금 할 일 하나']
+    [현좋아하는 것현, likes.length ? likes.join(현 · 현) : 현___ · ___ · ___현],
+    [현내 장점현, d.strength || 현현장이 좋아할 내 장점현],
+    [현고1인 지금 할 일현, d.todo || 현꿈을 위해 지금 할 일 하나현]
   ];
-  ctx.textAlign = 'left';
+  ctx.textAlign = 현left현;
   rows.forEach((r, i) => {
     const y = 290 + i*92;
     ctx.fillStyle = t.ac; ctx.font = `bold 26px ${FONT}`; ctx.fillText(r[0], 110, y);
-    ctx.fillStyle = t.fg; fit(ctx, r[1], 600, 32, i===2 ? 'bold' : 'normal'); ctx.fillText(r[1], 340, y);
+    ctx.fillStyle = t.fg; fit(ctx, r[1], 600, 32, i===2 ? 현bold현 : 현normal현); ctx.fillText(r[1], 340, y);
   });
-  ctx.textAlign = 'center'; ctx.fillStyle = t.sub; ctx.font = `22px ${FONT}`;
-  ctx.fillText('좋아하는 것이 내 미래가 된다', W/2, 560);
-  ctx.textAlign = 'left';
+  ctx.textAlign = 현center현; ctx.fillStyle = t.sub; ctx.font = `22px ${FONT}`;
+  ctx.fillText(현좋아하는 것이 내 미래가 된다현, W/2, 560);
+  ctx.textAlign = 현left현;
 }
 
 function draw(){
   const d = data();
-  const ctx = $('card').getContext('2d');
-  (state.side === 'front' ? drawFront : drawBack)(ctx, d);
-  if ($('show').style.display === 'flex') (state.showSide === 'back' ? drawBack : drawFront)($('showCard').getContext('2d'), d);
+  const ctx = $(현card현).getContext(현2d현);
+  (state.side === 현front현 ? drawFront : drawBack)(ctx, d);
+  if ($(현show현).style.display === 현flex현) (state.showSide === 현back현 ? drawBack : drawFront)($(현showCard현).getContext(현2d현), d);
 }
 function refresh(){ chips(); marks(); draw(); save(); }
 
 function sideImage(fn){
-  const c = document.createElement('canvas'); c.width = 1050; c.height = 600;
-  fn(c.getContext('2d'), data()); return c;
+  const c = document.createElement(현canvas현); c.width = 1050; c.height = 600;
+  fn(c.getContext(현2d현), data()); return c;
 }
 
 // ── 이벤트 ──
-FIELDS.forEach(f => $(f).addEventListener('input', refresh));
-$('jobChips').addEventListener('click', e => {
-  if (!e.target.classList.contains('chip')) return;
+FIELDS.forEach(f => $(f).addEventListener(현input현, refresh));
+$(현jobChips현).addEventListener(현click현, e => {
+  if (!e.target.classList.contains(현chip현)) return;
   const j = e.target.textContent;
-  $('title').value = j.length <= 14 ? j : j.slice(0,14);
+  $(현title현).value = j.length <= 14 ? j : j.slice(0,14);
   refresh();
 });
-$('icons').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.icon = b.dataset.icon; refresh(); } });
-$('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.theme = +b.dataset.theme; refresh(); } });
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { state.side = b.dataset.side; refresh(); }));
-$('card').addEventListener('click', () => { state.side = state.side === 'front' ? 'back' : 'front'; refresh(); });
+$(현icons현).addEventListener(현click현, e => { const b = e.target.closest(현button현); if (b) { state.icon = b.dataset.icon; refresh(); } });
+$(현themes현).addEventListener(현click현, e => { const b = e.target.closest(현button현); if (b) { state.theme = +b.dataset.theme; refresh(); } });
+document.querySelectorAll(현.tabs button현).forEach(b => b.addEventListener(현click현, () => { state.side = b.dataset.side; refresh(); }));
+$(현card현).addEventListener(현click현, () => { state.side = state.side === 현front현 ? 현back현 : 현front현; refresh(); });
 
-$('btnExample').addEventListener('click', () => { load(EXAMPLE); refresh(); });
-$('btnReset').addEventListener('click', () => {
-  if (!confirm('적은 내용을 모두 지우고 처음부터 할까요?')) return;
-  FIELDS.forEach(f => $(f).value = ''); $('years').value = '10'; state.icon = '⚙️'; state.theme = 0; refresh();
+$(현btnExample현).addEventListener(현click현, () => { load(EXAMPLE); refresh(); });
+$(현btnReset현).addEventListener(현click현, () => {
+  if (!confirm(현적은 내용을 모두 지우고 처음부터 할까요?현)) return;
+  FIELDS.forEach(f => $(f).value = 현현); $(현years현).value = 현10현; state.icon = 현⚙️현; state.theme = 0; refresh();
 });
-$('btnSave').addEventListener('click', () => {
+$(현btnSave현).addEventListener(현click현, () => {
   const f = sideImage(drawFront), b = sideImage(drawBack);
-  const c = document.createElement('canvas'); c.width = 1050; c.height = 1240;
-  const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0,0,1050,1240);
+  const c = document.createElement(현canvas현); c.width = 1050; c.height = 1240;
+  const x = c.getContext(현2d현); x.fillStyle = 현#FFFFFF현; x.fillRect(0,0,1050,1240);
   x.drawImage(f, 0, 0); x.drawImage(b, 0, 640);
-  const a = document.createElement('a');
-  a.download = `10년뒤_내명함_${val('name') || '이름'}.png`;
-  a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  const a = document.createElement(현a현);
+  a.download = `10년뒤_내명함_${val(현name현) || 현이름현}.png`;
+  a.href = c.toDataURL(현image/png현); document.body.appendChild(a); a.click(); a.remove();
 });
-$('btnPrint').addEventListener('click', () => {
-  $('pFront').src = sideImage(drawFront).toDataURL('image/png');
-  $('pBack').src = sideImage(drawBack).toDataURL('image/png');
+$(현btnPrint현).addEventListener(현click현, () => {
+  $(현pFront현).src = sideImage(drawFront).toDataURL(현image/png현);
+  $(현pBack현).src = sideImage(drawBack).toDataURL(현image/png현);
   setTimeout(() => window.print(), 200);
 });
-$('btnShow').addEventListener('click', () => {
-  state.showSide = 'front'; $('show').style.display = 'flex'; draw();
+$(현btnShow현).addEventListener(현click현, () => {
+  state.showSide = 현front현; $(현show현).style.display = 현flex현; draw();
   if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
 });
-$('show').addEventListener('click', () => { state.showSide = state.showSide === 'back' ? 'front' : 'back'; draw(); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && $('show').style.display === 'flex') {
-    $('show').style.display = 'none';
+$(현show현).addEventListener(현click현, () => { state.showSide = state.showSide === 현back현 ? 현front현 : 현back현; draw(); });
+document.addEventListener(현keydown현, e => {
+  if (e.key === 현Escape현 && $(현show현).style.display === 현flex현) {
+    $(현show현).style.display = 현none현;
     if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
   }
 });
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) $('show').style.display = 'none'; });
+document.addEventListener(현fullscreenchange현, () => { if (!document.fullscreenElement) $(현show현).style.display = 현none현; });
 
 // 시작
-try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) load(s); } catch(e){}
+try { const s = JSON.parse(localStorage.getItem(KEY) || 현null현); if (s) load(s); } catch(e){}
 refresh();
 </script>
 </body>
